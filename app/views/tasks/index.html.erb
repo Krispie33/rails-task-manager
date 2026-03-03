@@ -1,5 +1,22 @@
+<h1>My Tasks</h1>
+
 <ul>
   <% @tasks.each do |task| %>
-    <li><%= link_to task.title, task_path(task) %></li>
+    <li>
+      <!-- Stap 9: Checkbox icoon (Font Awesome) -->
+      <i class="fa-regular <%= task.completed ? 'fa-square-check' : 'fa-square' %>"></i>
+
+      <%= link_to task.title, task_path(task) %>
+
+      <!-- Stap 7: Verwijder knop met Turbo -->
+      <%= link_to task_path(task),
+                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                  class: "text-danger ms-2" do %>
+        <i class="fa-solid fa-trash-can"></i>
+      <% end %>
+    </li>
   <% end %>
 </ul>
+
+<hr>
+<%= link_to "Add a new task", new_task_path, class: "btn btn-primary" %>
